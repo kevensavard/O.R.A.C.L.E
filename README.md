@@ -3,6 +3,10 @@
 
 A live AI-powered geopolitical intelligence dashboard. Ingests global news in real time, generates probabilistic predictions across conflict, economics, finance, climate, and crypto — and surfaces them on an interactive 3-D Earth.
 
+![Dashboard](screenshots/oracle.png)
+
+![Prediction Modal](screenshots/oracle2.png)
+
 ---
 
 ## Features
