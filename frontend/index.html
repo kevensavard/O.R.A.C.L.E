@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O.R.A.C.L.E — Operational Real-time Analysis and Conflict Likelihood Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="scanlines">
+
+  <canvas id="bg-canvas" style="position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.35;"></canvas>
+
+  <div id="app">
+
+    <!-- Header -->
+    <header id="oracle-header">
+      <div id="header-left">
+        <div id="oracle-logo">ORACLE // INTEL</div>
+        <div id="oracle-version">OP_SYS_v4.2.1</div>
+      </div>
+      <div id="header-center">
+        <span id="utc-clock">UTC 00:00:00</span>
+      </div>
+      <div id="header-right">
+        <span id="live-dot"></span>
+        <span id="live-label">LIVE</span>
+        <span id="event-count">0 events today</span>
+      </div>
+    </header>
+
+    <!-- Main Layout: 3 columns -->
+    <main id="main-layout">
+
+      <!-- Left Panel: Events Feed -->
+      <aside id="events-panel">
+        <div id="events-header">
+          <span id="events-title">01 // INCOMING_EVENTS</span>
+          <span id="events-count-badge">0</span>
+        </div>
+        <div id="events-filter-tabs">
+          <button class="filter-tab active" data-filter="ALL">ALL</button>
+          <button class="filter-tab" data-filter="CRITICAL">CRITICAL</button>
+          <button class="filter-tab" data-filter="GEO">GEO</button>
+          <button class="filter-tab" data-filter="ECO">ECO</button>
+          <button class="filter-tab" data-filter="CLIMATE">CLIMATE</button>
+        </div>
+        <div id="events-list"></div>
+      </aside>
+
+      <!-- Center Panel: Globe -->
+      <section id="globe-panel">
+        <div id="globe-viewing-label"></div>
+        <div id="globe-canvas"></div>
+        <div id="globe-coords-tl"></div>
+        <div id="globe-coords-br"></div>
+        <div id="location-search-wrapper">
+          <input
+            type="text"
+            id="location-search"
+            placeholder="SEARCH LOCATION..."
+            autocomplete="off"
+          >
+          <button id="location-search-clear" title="Clear">×</button>
+          <div id="location-autocomplete"></div>
+        </div>
+        <div id="location-pills">
+          <button class="location-pill active" data-location="WORLDWIDE">WORLDWIDE</button>
+          <button class="location-pill" data-location="UNITED STATES">UNITED STATES</button>
+          <button class="location-pill" data-location="CHINA">CHINA</button>
+          <button class="location-pill" data-location="RUSSIA">RUSSIA</button>
+          <button class="location-pill" data-location="MIDDLE EAST">MIDDLE EAST</button>
+          <button class="location-pill" data-location="EUROPE">EUROPE</button>
+          <button class="location-pill" data-location="ASIA">ASIA</button>
+        </div>
+      </section>
+
+      <!-- Right Panel: Predictions -->
+      <section id="predictions-panel">
+        <div id="predictions-header">
+          <span id="predictions-title">02 // GLOBAL_PREDICTIONS</span>
+          <span id="location-filter-badge" class="hidden"></span>
+          <span id="predictions-count">CONNECTING...</span>
+        </div>
+        <div id="predictions-top"></div>
+        <div id="predictions-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- Stats Bar -->
+    <footer id="stats-bar"></footer>
+
+  </div>
+
+  <!-- Globe.GL (includes Three.js internally) -->
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- App modules -->
+  <script src="js/components/statsBar.js"></script>
+  <script src="js/components/eventFeed.js"></script>
+  <script src="js/components/predictionCard.js"></script>
+  <script src="js/components/predictionModal.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
